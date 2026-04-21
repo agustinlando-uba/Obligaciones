@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary,#1a1a1a);background:var(--color-background-tertiary,#f5f4f0);line-height:1.7;font-size:16px}
+  a{color:#185FA5;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:860px;margin:0 auto;padding:0 1.5rem}
+
+  /* Header */
+  header{background:linear-gradient(135deg,#042C53 0%,#185FA5 100%);padding:2.5rem 0 2rem;color:#fff}
+  .badge{display:inline-block;font-size:12px;font-weight:500;background:rgba(255,255,255,0.18);color:#fff;padding:3px 12px;border-radius:20px;margin-bottom:0.75rem;border:0.5px solid rgba(255,255,255,0.3)}
+  header h1{font-size:28px;font-weight:500;line-height:1.3;color:#fff}
+  header .sub{font-size:15px;color:rgba(255,255,255,0.75);margin-top:0.35rem}
+  .meta-row{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1.25rem}
+  .meta-pill{font-size:12px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);padding:4px 12px;border-radius:20px;border:0.5px solid rgba(255,255,255,0.2)}
+
+  /* Nav */
+  nav{background:var(--color-background-primary,#fff);border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));position:sticky;top:0;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+  nav ul{display:flex;flex-wrap:wrap;list-style:none;overflow-x:auto}
+  nav li a{display:block;padding:0.75rem 1rem;font-size:13px;color:var(--color-text-secondary,#555);white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+  nav li a:hover{color:#185FA5;text-decoration:none;border-bottom-color:#185FA5}
+
+  /* Sections */
+  section{padding:2.5rem 0;border-bottom:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.1))}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:18px;font-weight:500;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
+  h2::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary,rgba(0,0,0,0.12))}
+  .section-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+  h3{font-size:15px;font-weight:500;margin-bottom:0.4rem}
+  p{margin-bottom:0.75rem}
+  p:last-child{margin-bottom:0}
+
+  /* Cards grid */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:1rem}
+  .card{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-lg,12px);padding:1rem 1.25rem;border-top:3px solid #185FA5}
+  .card .label{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:0.25rem}
+  .card .value{font-size:15px;font-weight:500}
+
+  /* Docentes */
+  .docentes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .docente{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-lg,12px);padding:1rem 1.25rem;display:flex;align-items:center;gap:12px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;color:#0C447C;flex-shrink:0;border:2px solid #B5D4F4}
+  .docente-info .nombre{font-size:14px;font-weight:500}
+  .docente-info .cargo{font-size:12px;color:var(--color-text-secondary,#666)}
+
+  /* Programa */
+  .unidades{display:flex;flex-direction:column;gap:10px}
+  .unidad{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-md,8px);padding:0.9rem 1.1rem;display:flex;gap:1rem;align-items:flex-start;border-left:3px solid #378ADD}
+  .unidad-num{font-size:11px;font-weight:500;color:#0C447C;background:#E6F1FB;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-top:3px}
+  .unidad-body h3{margin-bottom:0.2rem}
+  .unidad-body p{font-size:13px;color:var(--color-text-secondary,#555);margin:0}
+
+  /* Cronograma */
+  .timeline{display:flex;flex-direction:column;gap:8px}
+  .evento{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-md,8px);padding:0.8rem 1rem;display:flex;gap:1rem;align-items:flex-start}
+  .evento.examen{border-left:3px solid #1D9E75;background:#f6fcf9}
+  .evento.entrega{border-left:3px solid #BA7517;background:#fdfaf4}
+  .evento.clase{border-left:3px solid #B5D4F4}
+  .ev-fecha{font-size:12px;font-weight:500;color:var(--color-text-secondary,#666);min-width:70px;margin-top:2px}
+  .ev-body .ev-titulo{font-size:14px;font-weight:500}
+  .ev-body .ev-desc{font-size:12px;color:var(--color-text-secondary,#666)}
+  .legend{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;font-size:12px;color:var(--color-text-secondary,#666)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .dot{width:10px;height:10px;border-radius:50%}
+
+  /* Materiales */
+  .links-list{display:flex;flex-direction:column;gap:8px}
+  .link-item{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-md,8px);padding:0.75rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .link-item .li-info h3{font-size:14px;margin-bottom:0.1rem}
+  .link-item .li-info p{font-size:12px;color:var(--color-text-secondary,#666);margin:0}
+  .link-item a.btn{font-size:12px;border:0.5px solid #B5D4F4;border-radius:var(--border-radius-md,8px);padding:5px 14px;white-space:nowrap;color:#185FA5;background:#f0f6fd}
+  .link-item a.btn:hover{text-decoration:none;background:#E6F1FB}
+
+  /* Bibliografía */
+  .biblio-list{display:flex;flex-direction:column;gap:6px}
+  .biblio-item{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-md,8px);padding:0.75rem 1rem;font-size:14px}
+  .tipo{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;margin-right:6px}
+  .tipo.manual{background:#EEEDFE;color:#3C3489}
+  .tipo.articulo{background:#E1F5EE;color:#085041}
+  .tipo.capitulo{background:#FAEEDA;color:#633806}
+
+  /* Jurisprudencia */
+  .juri-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .juri-card{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-md,8px);padding:0.9rem 1rem}
+  .juri-card .jc-tipo{font-size:11px;color:#185FA5;font-weight:500;margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:0.03em}
+  .juri-card .jc-titulo{font-size:13px;font-weight:500;margin-bottom:0.3rem}
+  .juri-card .jc-desc{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:0.6rem}
+
+  /* Contacto */
+  .contacto-box{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,rgba(0,0,0,0.12));border-radius:var(--border-radius-lg,12px);padding:1.5rem;display:flex;flex-wrap:wrap;gap:1.5rem}
+  .contacto-item{flex:1;min-width:200px}
+  .contacto-item .ci-label{font-size:12px;color:var(--color-text-secondary,#666);margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:0.04em;font-weight:500}
+  .contacto-item .ci-value{font-size:14px;font-weight:500}
+
+  /* Suscripción */
+  footer{background:#042C53;color:rgba(255,255,255,0.6);padding:1.5rem 0;font-size:13px;text-align:center}
+  footer a{color:rgba(255,255,255,0.8)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="badge">Facultad de Derecho — UBA</span>
+    <h1>Obligaciones Civiles y Comerciales</h1>
+    <p class="sub">Cátedra Calvo Costa - Sagarna</p>
+    <div class="meta-row">
+      <span class="meta-pill">Comisión 7004 · Lun y Jue 17:00–18:30 hs</span>
+      <span class="meta-pill">Comisión 7007 · Lun y Jue 18:30–20:00 hs</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <ul>
+      <li><a href="#presentacion">Presentación</a></li>
+      <li><a href="#docentes">Docentes</a></li>
+      <li><a href="#programa">Programa</a></li>
+      <li><a href="#cronograma">Cronograma</a></li>
+      <li><a href="#materiales">Materiales</a></li>
+      <li><a href="#bibliografia">Bibliografía</a></li>
+      <li><a href="#jurisprudencia">Jurisprudencia y normas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#lista-correo">Lista de correo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <section id="presentacion">
+      <h2>Presentación</h2>
+      <p>Esta materia aborda el régimen general de las obligaciones en el derecho privado argentino, con especial atención al Código Civil y Comercial de la Nación (Ley 26.994). Se analiza la estructura de la relación obligacional, sus fuentes, efectos, extinción y garantías, integrando la perspectiva doctrinaria con la práctica jurisprudencial actual.</p>
+      <p>El enfoque de la cátedra prioriza el razonamiento jurídico aplicado: cada unidad temática se trabaja con casos prácticos, fallos recientes y ejercicios de redacción de escritos judiciales.</p>
+      <div class="cards">
+        <div class="card"><div class="label">Modalidad</div><div class="value">Presencial</div></div>
+        <div class="card"><div class="label">Regularidad</div><div class="value">75% asistencia</div></div>
+      </div>
+    </section>
+
+    <section id="docentes">
+      <h2>Equipo docente</h2>
+      <div class="docentes">
+        <div class="docente"><div class="avatar">CC</div><div class="docente-info"><div class="nombre">Carlos A. Calvo Costa</div><div class="cargo">Profesor titular</div></div></div>
+        <div class="docente"><div class="avatar">FS</div><div class="docente-info"><div class="nombre">Fernando A. Sagarna</div><div class="cargo">Profesor adjunto</div></div></div>
+        <div class="docente"><div class="avatar">AL</div><div class="docente-info"><div class="nombre">Agustín Landó</div><div class="cargo">Jefe de trabajos prácticos</div></div></div>
+        <div class="docente"><div class="avatar">MN</div><div class="docente-info"><div class="nombre">Matías N. Núñez Ostiz</div><div class="cargo">Jefe de trabajos prácticos</div></div></div>
+      </div>
+    </section>
+
+    <section id="programa">
+      <h2>Programa</h2>
+      <div class="unidades">
+        <div class="unidad"><span class="unidad-num">Tema 1</span><div class="unidad-body"><h3>Concepto de obligación</h3><p>Encuadre jurídico. Concepto, naturaleza jurídica y caracteres. Estructura institucional. Obligaciones propter rem.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 2</span><div class="unidad-body"><h3>Elementos y fuentes de la obligación</h3><p>Sujetos, objeto y vínculo. Causa fuente y causa fin. Fuentes nominadas e innominadas. Pago indebido. Reconocimiento de obligaciones.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 3</span><div class="unidad-body"><h3>Efectos de la obligación</h3><p>Efectos con relación al acreedor: ejecución forzada y por otro. Astreintes. Patrimonio como garantía común. Efectos con relación al deudor.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 4</span><div class="unidad-body"><h3>Clasificación de las obligaciones</h3><p>Obligaciones de dar (cosas ciertas, género, dinero), de hacer y de no hacer. Objeto plural: alternativas y facultativas. Puras y modales. Condición, plazo y cargo.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 5</span><div class="unidad-body"><h3>Transmisión de obligaciones</h3><p>Cesión de derechos y de créditos. Transmisión de deudas. Cesión de posición contractual.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 6</span><div class="unidad-body"><h3>Extinción de las obligaciones</h3><p>Novación. Transacción. Pago (concepto, sujetos, objeto, efectos, consignación, imputación). Mora. Renuncia y remisión. Compensación. Confusión. Prescripción extintiva. Caducidad.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 7</span><div class="unidad-body"><h3>Responsabilidad civil: nociones generales</h3><p>Evolución histórica. Presupuestos. Deber de prevención. Antijuridicidad. Eximentes.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 8</span><div class="unidad-body"><h3>Daño resarcible</h3><p>Concepto y requisitos. Daño patrimonial (emergente, lucro cesante, pérdida de chance) y extrapatrimonial (moral). Daños punitivos. Valuación del daño. Cláusula penal.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 9</span><div class="unidad-body"><h3>Relación de causalidad</h3><p>Nexo causal. Teorías. Consecuencias inmediatas, mediatas y causales. Interrupción del nexo: hecho de la víctima, hecho del tercero, caso fortuito.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 10</span><div class="unidad-body"><h3>Factores de atribución</h3><p>Subjetivos: dolo y culpa. Objetivos: riesgo creado (daños por cosas y animales), garantía (responsabilidad del principal, de los padres, de establecimientos educativos). Obligación de seguridad.</p></div></div>
+        <div class="unidad"><span class="unidad-num">Tema 11</span><div class="unidad-body"><h3>Supuestos especiales de responsabilidad civil</h3><p>Responsabilidad colectiva y anónima. Responsabilidad de personas jurídicas. Responsabilidad del Estado y de funcionarios públicos. Acción civil y penal. Equidad como factor de atribución.</p></div></div>
+      </div>
+    </section>
+
+    <section id="cronograma">
+      <h2>Cronograma</h2>
+      <div class="legend">
+        <span><div class="dot" style="background:#1D9E75"></div>Examen / evaluación</span>
+        <span><div class="dot" style="background:#BA7517"></div>Entrega de notas</span>
+        <span><div class="dot" style="background:#B5D4F4"></div>Clase</span>
+      </div>
+      <div class="timeline">
+        <div class="evento clase"><div class="ev-fecha">Jue 12/03</div><div class="ev-body"><div class="ev-titulo">Concepto de obligación</div><div class="ev-desc">Introducción al Derecho de las Obligaciones. Naturaleza jurídica. Obligaciones propter rem.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 16/03</div><div class="ev-body"><div class="ev-titulo">Elementos y fuentes de la obligación</div><div class="ev-desc">Sujetos, objeto y vínculo. Causa fuente y causa fin. Fuentes nominadas e innominadas.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 19/03</div><div class="ev-body"><div class="ev-titulo">Efectos de la obligación — efectos normales</div><div class="ev-desc">Ejecución forzada y por otro. Efectos anormales.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 23/03</div><div class="ev-body"><div class="ev-titulo">Feriado</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 26/03</div><div class="ev-body"><div class="ev-titulo">Efectos auxiliares. Astreintes. Efectos con relación al deudor</div><div class="ev-desc">Patrimonio como garantía común. Privilegios. Medidas cautelares.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 30/03</div><div class="ev-body"><div class="ev-titulo">Clasificación de obligaciones. Obligaciones de dar y de género</div><div class="ev-desc">Obligaciones de dar cosas ciertas. Obligaciones de género.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 2/04</div><div class="ev-body"><div class="ev-titulo">Feriado</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 6/04</div><div class="ev-body"><div class="ev-titulo">Obligaciones de dar dinero</div><div class="ev-desc">Nominalismo y valorismo. Obligaciones dinerarias y de valor. Intereses. Anatocismo.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 9/04</div><div class="ev-body"><div class="ev-titulo">Obligaciones alternativas y facultativas</div><div class="ev-desc">Objeto plural o complejo. Elección. Riesgos. Cláusula penal (remisión).</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 13/04</div><div class="ev-body"><div class="ev-titulo">Obligaciones puras y modales</div><div class="ev-desc">Condición, plazo y cargo.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 16/04</div><div class="ev-body"><div class="ev-titulo">Obligaciones de sujeto múltiple</div><div class="ev-desc">Simplemente mancomunadas, solidarias, concurrentes, divisibles e indivisibles.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 20/04</div><div class="ev-body"><div class="ev-titulo">Obligaciones de medios y de resultado. Transmisión de obligaciones</div><div class="ev-desc">Cesión de derechos, de créditos y de deudas.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 23/04</div><div class="ev-body"><div class="ev-titulo">Extinción de las obligaciones: novación y transacción</div><div class="ev-desc">Clasificación de los modos de extinción.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 27/04</div><div class="ev-body"><div class="ev-titulo">Pago. Consignación. Imputación</div><div class="ev-desc">Concepto, sujetos, objeto, efectos. Pago por consignación judicial y extrajudicial.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 30/04</div><div class="ev-body"><div class="ev-titulo">Mora. Renuncia. Compensación. Confusión</div><div class="ev-desc">Mora del deudor y del acreedor. Remisión de deudas. Compensación legal, facultativa y convencional.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 4/05</div><div class="ev-body"><div class="ev-titulo">Prescripción extintiva. Caducidad</div><div class="ev-desc">Concepto, requisitos, plazos, suspensión e interrupción. Caducidad.</div></div></div>
+        <div class="evento examen"><div class="ev-fecha">Jue 7/05</div><div class="ev-body"><div class="ev-titulo">Primer parcial</div><div class="ev-desc">Temas 1 a 6 (concepto de obligación hasta prescripción y caducidad).</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 11/05</div><div class="ev-body"><div class="ev-titulo">Responsabilidad civil: nociones generales</div><div class="ev-desc">Evolución histórica. Presupuestos. Antijuridicidad. Eximentes.</div></div></div>
+        <div class="evento entrega"><div class="ev-fecha">Jue 14/05</div><div class="ev-body"><div class="ev-titulo">Daño patrimonial + Entrega de notas del primer parcial (online)</div><div class="ev-desc">Daño resarcible. Daño emergente, lucro cesante, pérdida de chance. Prueba del daño.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 18/05</div><div class="ev-body"><div class="ev-titulo">Daño extrapatrimonial. Daños punitivos. Valuación</div><div class="ev-desc">Daño moral. Cláusula penal. Valuación legal, judicial y convencional.</div></div></div>
+        <div class="evento examen"><div class="ev-fecha">Jue 21/05</div><div class="ev-body"><div class="ev-titulo">Recuperatorio del primer parcial</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 25/05</div><div class="ev-body"><div class="ev-titulo">Feriado</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 28/05</div><div class="ev-body"><div class="ev-titulo">Relación de causalidad</div><div class="ev-desc">Nexo causal. Teorías. Interrupción: hecho de la víctima, del tercero, caso fortuito.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 1/06</div><div class="ev-body"><div class="ev-titulo">Factores subjetivos de atribución</div><div class="ev-desc">Dolo y culpa. Imputabilidad y culpabilidad.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Jue 4/06</div><div class="ev-body"><div class="ev-titulo">Factor objetivo: riesgo creado. Daños por cosas y animales</div><div class="ev-desc">Riesgo y vicio de la cosa. Actividades riesgosas. Responsabilidad del dueño y guardián.</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 8/06</div><div class="ev-body"><div class="ev-titulo">Factores objetivos: riesgo y garantía. Responsabilidad por el hecho ajeno</div><div class="ev-desc">Principal por dependiente. Padres por hijos. Establecimientos educativos. Obligación de seguridad.</div></div></div>
+        <div class="evento examen"><div class="ev-fecha">Jue 11/06</div><div class="ev-body"><div class="ev-titulo">Segundo parcial</div><div class="ev-desc">Temas 7 a 11 (responsabilidad civil).</div></div></div>
+        <div class="evento clase"><div class="ev-fecha">Lun 15/06</div><div class="ev-body"><div class="ev-titulo">Feriado</div></div></div>
+        <div class="evento entrega"><div class="ev-fecha">Jue 18/06</div><div class="ev-body"><div class="ev-titulo">Entrega de notas del segundo parcial (online)</div></div></div>
+        <div class="evento examen"><div class="ev-fecha">Jue 25/06</div><div class="ev-body"><div class="ev-titulo">Recuperatorio del segundo parcial</div></div></div>
+        <div class="evento entrega"><div class="ev-fecha">Lun 29/06</div><div class="ev-body"><div class="ev-titulo">Entrega de notas del segundo recuperatorio (online)</div></div></div>
+        <div class="evento examen"><div class="ev-fecha">Jue 2/07</div><div class="ev-body"><div class="ev-titulo">Examen final oral — julio</div></div></div>
+      </div>
+    </section>
+
+    <section id="materiales">
+      <h2>Materiales</h2>
+      <div class="links-list">
+        <div class="link-item"><div class="li-info"><h3>Carpeta general de la materia</h3><p>Documentos, guías de lectura y consignas de trabajos prácticos</p></div><a href="#" class="btn">Abrir en Drive</a></div>
+        <div class="link-item"><div class="li-info"><h3>Casos prácticos — Obligaciones</h3><p>Supuestos de hecho y consignas sobre obligaciones civiles y comerciales</p></div><a href="#" class="btn">Descargar PDF</a></div>
+        <div class="link-item"><div class="li-info"><h3>Casos prácticos — Responsabilidad civil</h3><p>Supuestos de hecho y consignas sobre responsabilidad civil</p></div><a href="#" class="btn">Descargar PDF</a></div>
+        <div class="link-item"><div class="li-info"><h3>Guía de estudio — Primer parcial</h3><p>Resumen de contenidos y preguntas orientadoras</p></div><a href="#" class="btn">Descargar PDF</a></div>
+        <div class="link-item"><div class="li-info"><h3>Guía de estudio — Segundo parcial</h3><p>Resumen de contenidos y preguntas orientadoras</p></div><a href="#" class="btn">Descargar PDF</a></div>
+        <div class="link-item"><div class="li-info"><h3>Trabajos prácticos — Autoevaluación</h3><p>Ejercicios de autoevaluación para repaso y preparación de parciales</p></div><a href="#" class="btn">Descargar PDF</a></div>
+      </div>
+    </section>
+
+    <section id="bibliografia">
+      <h2>Bibliografía</h2>
+      <div class="biblio-list">
+        <div class="biblio-item"><span class="tipo manual">Manual</span>Pizarro, R. D. y Vallespinos, C. G. — <em>Tratado de obligaciones</em>. Rubinzal-Culzoni, 2017.</div>
+        <div class="biblio-item"><span class="tipo manual">Manual</span>Lorenzetti, R. L. (dir.) — <em>Código Civil y Comercial de la Nación comentado</em>. Rubinzal-Culzoni, 2015.</div>
+        <div class="biblio-item"><span class="tipo manual">Manual</span>Borda, G. A. — <em>Manual de obligaciones</em>. La Ley, 14ª ed., 2012.</div>
+        <div class="biblio-item"><span class="tipo articulo">Artículo</span>Ossola, F. A. — "La responsabilidad civil en el CCCN: panorama general". <em>La Ley</em>, 2015-C, 987.</div>
+        <div class="biblio-item"><span class="tipo articulo">Artículo</span>Picasso, S. — "Unificación de la responsabilidad civil contractual y extracontractual". <em>Revista de Derecho Privado y Comunitario</em>, 2015.</div>
+        <div class="biblio-item"><span class="tipo capitulo">Capítulo</span>Alterini, A. A. — "Efectos de las obligaciones", en <em>Derecho de Obligaciones</em>. Abeledo-Perrot, 2ª ed.</div>
+      </div>
+    </section>
+
+    <section id="jurisprudencia">
+      <h2>Jurisprudencia y normativa</h2>
+      <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1rem">Recursos externos seleccionados por la cátedra.</p>
+      <div class="juri-grid">
+        <div class="juri-card"><div class="jc-tipo">Normativa</div><div class="jc-titulo">Código Civil y Comercial de la Nación</div><div class="jc-desc">Ley 26.994 — Texto actualizado</div><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm" target="_blank">Ver en InfoLeg →</a></div>
+        <div class="juri-card"><div class="jc-tipo">Base de datos</div><div class="jc-titulo">SAIJ — Sistema Argentino de Información Jurídica</div><div class="jc-desc">Jurisprudencia, doctrina y legislación</div><a href="https://www.saij.gob.ar" target="_blank">Acceder a SAIJ →</a></div>
+        <div class="juri-card"><div class="jc-tipo">Jurisprudencia</div><div class="jc-titulo">CSJN — Fallos seleccionados</div><div class="jc-desc">Sentencias relevantes en materia de obligaciones y responsabilidad</div><a href="https://sj.csjn.gov.ar/sj/" target="_blank">Ver fallos →</a></div>
+        <div class="juri-card"><div class="jc-tipo">Normativa</div><div class="jc-titulo">Ley de Defensa del Consumidor</div><div class="jc-desc">Ley 24.240 — Régimen de responsabilidad</div><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/texact.htm" target="_blank">Ver en InfoLeg →</a></div>
+        <div class="juri-card"><div class="jc-tipo">Jurisprudencia</div><div class="jc-titulo">Cámara Nacional de Apelaciones en lo Civil</div><div class="jc-desc">Fallos de la CNCiv en materia contractual y extracontractual</div><a href="https://www.pjn.gov.ar" target="_blank">Ver en PJN →</a></div>
+        <div class="juri-card"><div class="jc-tipo">Carpeta cátedra</div><div class="jc-titulo">Fallos comentados por la cátedra</div><div class="jc-desc">Selección de jurisprudencia con notas docentes</div><a href="#">Abrir en Drive →</a></div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <div class="contacto-box">
+        <div class="contacto-item"><div class="ci-label">Correo de la cátedra</div><div class="ci-value"><a href="mailto:obligacionescalvocostasagarna@gmail.com">obligacionescalvocostasagarna@gmail.com</a></div></div>
+        <div class="contacto-item"><div class="ci-label">Campus virtual</div><div class="ci-value"><a href="https://uba.figaronline.com/" target="_blank">uba.figaronline.com</a></div></div>
+        <div class="contacto-item" style="flex-basis:100%"><div class="ci-label">Días y horarios de clases</div><div class="ci-value">Comisión 7004 — Lunes y jueves de 17:00 a 18:30 hs<br>Comisión 7007 — Lunes y jueves de 18:30 a 20:00 hs</div></div>
+      </div>
+    </section>
+
+    <section id="lista-correo">
+      <h2>Lista de correo</h2>
+      <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1.25rem">Suscribite para recibir novedades sobre eventos académicos, nuevos materiales y actualizaciones del programa.</p>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;max-width:520px">
+        <div id="form-state">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <label style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:5px">Nombre y apellido</label>
+              <input type="text" id="inp-nombre" placeholder="Ej: María González" style="width:100%">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:5px">Correo electrónico</label>
+              <input type="email" id="inp-email" placeholder="tu@mail.com" style="width:100%">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:5px">Condición</label>
+              <select id="inp-rol" style="width:100%">
+                <option value="">— Seleccioná una opción —</option>
+                <option>Estudiante de la materia</option>
+                <option>Estudiante de otra materia</option>
+                <option>Graduado/a</option>
+                <option>Docente</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div id="form-error" style="display:none;font-size:12px;color:var(--color-text-danger)"></div>
+            <button id="btn-suscribir" onclick="suscribir()" style="margin-top:4px">Suscribirme a la lista</button>
+          </div>
+        </div>
+        <div id="success-state" style="display:none;text-align:center;padding:1rem 0">
+          <div style="font-size:22px;margin-bottom:0.75rem">✓</div>
+          <p style="font-weight:500;margin-bottom:0.25rem">¡Suscripción registrada!</p>
+          <p style="font-size:13px;color:var(--color-text-secondary)">Te avisaremos cuando haya novedades de la cátedra.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    Obligaciones Civiles y Comerciales · Cátedra Calvo Costa - Sagarna · Facultad de Derecho, UBA
+  </div>
+</footer>
+
+<script>
+function suscribir(){
+  const nombre=document.getElementById('inp-nombre').value.trim();
+  const email=document.getElementById('inp-email').value.trim();
+  const rol=document.getElementById('inp-rol').value;
+  const err=document.getElementById('form-error');
+  if(!nombre||!email||!rol){err.textContent='Por favor completá todos los campos.';err.style.display='block';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Ingresá un correo electrónico válido.';err.style.display='block';return}
+  err.style.display='none';
+  document.getElementById('form-state').style.display='none';
+  document.getElementById('success-state').style.display='block';
+}
+</script>
+</body>
+</html>
